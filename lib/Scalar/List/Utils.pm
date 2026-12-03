@@ -15,6 +15,8 @@ Scalar::List::Utils - A distribution of general-utility subroutines
 
 =head1 SYNOPSIS
 
+=for highlighter language=perl
+
     use Scalar::Util qw(blessed);
     use List::Util qw(any);
 

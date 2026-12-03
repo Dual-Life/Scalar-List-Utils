@@ -50,6 +50,8 @@ List::Util - A selection of general-utility list subroutines
 
 =head1 SYNOPSIS
 
+=for highlighter language=perl
+
     use List::Util qw(
       reduce any all none notall first reductions
 
@@ -765,6 +767,8 @@ correct values. For example:
 
 Will incorrectly print
 
+=for highlighter
+
  three is 3
  three is 3
  three is 3
@@ -777,6 +781,8 @@ closures will share the value seen on the final iteration.
 To work around this bug, surround the code with a second set of braces. This
 creates an inner block that defeats the C<MULTICALL> logic, and does get fresh
 SVs allocated each time:
+
+=for highlighter language=perl
 
  my @subs = pairmap {
     {

@@ -27,6 +27,8 @@ Sub::Util - A selection of utility subroutines for subs and CODE references
 
 =head1 SYNOPSIS
 
+=for highlighter language=perl
+
     use Sub::Util qw( prototype set_prototype subname set_subname );
 
 =head1 DESCRIPTION

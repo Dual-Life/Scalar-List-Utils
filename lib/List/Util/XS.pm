@@ -15,6 +15,8 @@ List::Util::XS - Indicate if List::Util was compiled with a C compiler
 
 =head1 SYNOPSIS
 
+=for highlighter language=perl
+
     use List::Util::XS 1.20;
 
 =head1 DESCRIPTION
