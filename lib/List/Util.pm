@@ -392,6 +392,15 @@ equivalent:
 Since version C<1.51> they also have a C<TO_JSON> method to ease
 serialisation.
 
+Since Perl version 5.36, multiple variables are permitted in C<foreach> loops.
+On such a perl, the above example could also be written without this function:
+
+    use v5.36;
+
+    foreach my ( $key, $value ) ( @kvlist ) {
+        ...
+    }
+
 =head2 unpairs
 
     my @kvlist = unpairs @pairs;
