@@ -74,8 +74,6 @@ use List::Util qw(sample);
 
 # Assert that sample() returns copies, not aliases
 {
-  our $TODO = "sample returns aliases";
-
   my @n;
 
   @n = (1);

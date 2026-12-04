@@ -26,8 +26,6 @@ is($v, $b[0], 'random ordered');
 
 # Assert that minstr() returns copies, not aliases
 {
-  our $TODO = "minstr returns aliases";
-
   my @n;
 
   @n = ("AAA");

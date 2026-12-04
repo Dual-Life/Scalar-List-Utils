@@ -125,8 +125,6 @@ ok($@ =~ /^Not a subroutine reference/, 'check for code reference');
 
 # Assert that first() returns copies, not aliases
 {
-  our $TODO = "first returns aliases";
-
   my @n;
 
   @n = (1);

@@ -3,7 +3,7 @@
 use strict;
 use warnings;
 
-use Test::More tests => 8;
+use Test::More tests => 9;
 
 use List::Util qw(shuffle);
 
@@ -37,12 +37,15 @@ is( "@in", "@s", 'values');
 }
 # Assert that shuffle() returns copies, not aliases
 {
-  our $TODO = "shuffle returns aliases";
-
   my @n;
+
+  @n = (1, 2, 3);
+  $_++ for shuffle(@n);
+
+  is_deeply(\@n, [1, 2, 3], 'shuffle does not alias input values');
 
   @n = (1);
   $_++ for shuffle(@n);
 
-  is($n[0], 1, 'shuffle does not alias input values');
+  is($n[0], 1, 'shuffle on a single-element list does not alias input values');
 }
