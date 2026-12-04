@@ -17,3 +17,4 @@ cover_db
 \..*\.swp$
 ~$
 \.travis.yml$
+\.eachperlrc$
