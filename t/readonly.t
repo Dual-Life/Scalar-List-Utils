@@ -2,9 +2,9 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
 use Scalar::Util qw(readonly);
-use Test::More tests => 11;
 
 ok( readonly(1), 'number constant');
 
@@ -41,3 +41,5 @@ $var = 123;
     ok( try ("abc"), 'reference a constant in a sub');
 }
 ok( !try ($var), 'reference a non-constant in a sub');
+
+done_testing;

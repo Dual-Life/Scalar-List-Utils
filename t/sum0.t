@@ -2,8 +2,7 @@
 
 use strict;
 use warnings;
-
-use Test::More tests => 3;
+use Test::More 0.88;
 
 use List::Util qw( sum0 );
 
@@ -15,3 +14,5 @@ is( $v, 9, 'one arg' );
 
 $v = sum0(1,2,3,4);
 is( $v, 10, '4 args');
+
+done_testing;

@@ -2,8 +2,8 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
-use Test::More tests => 8;
 use List::Util qw(zip zip_longest zip_shortest);
 
 is_deeply( [zip ()], [],
@@ -40,3 +40,5 @@ ok( !defined eval { zip +{ one => 1 } },
   is_deeply( \@inp, [ [1,2,3], [4,5,6] ],
     'original values unchanged by modification of zip() output' );
 }
+
+done_testing;

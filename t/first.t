@@ -2,10 +2,9 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
 use List::Util qw(first);
-use Test::More;
-plan tests => 25;
 my $v;
 
 ok(defined &first, 'defined');
@@ -134,3 +133,5 @@ ok($@ =~ /^Not a subroutine reference/, 'check for code reference');
 
   is($n[0], 1, 'first does not alias input values');
 }
+
+done_testing;

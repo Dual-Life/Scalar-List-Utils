@@ -2,8 +2,8 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
-use Test::More tests => 11;
 use List::Util qw(max);
 
 my $v;
@@ -74,3 +74,5 @@ is($v, $v1, 'bigint and normal int');
 
   is($n[0], 1, 'max does not alias input values');
 }
+
+done_testing;
