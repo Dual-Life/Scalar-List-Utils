@@ -1,3 +1,15 @@
+1.71 -- 2026-12-04
+	[CHANGES]
+	 * Various small cosmetic modernisations and updates to documentation:
+	    + Add `=for highlighter` Pod declarations
+	    + Ensure all code examples in Pod end in semicolons
+	    + Document that several Scalar::Util functions are now just aliases
+	      to `builtin` functions
+	 * Unit-test that `List::Util::head` and `tail` return copies of input
+	   values and not aliases
+	 * Document and add TODO tests of the remaining list-selection
+	   functions which currently do return aliases
+
 1.70 -- 2025-07-30
 	[CHANGES]
 	 * Reïnstate handling of apostrophy in package names, as it was added
