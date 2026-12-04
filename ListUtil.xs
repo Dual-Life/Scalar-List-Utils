@@ -314,7 +314,7 @@ CODE:
             }
         }
     }
-    ST(0) = retsv;
+    ST(0) = sv_mortalcopy(retsv);
     XSRETURN(1);
 }
 
@@ -530,7 +530,7 @@ CODE:
 #ifdef OPpLOCALE
     }
 #endif
-    ST(0) = left;
+    ST(0) = sv_mortalcopy(left);
     XSRETURN(1);
 }
 
@@ -666,7 +666,7 @@ CODE:
                     SvREFCNT_inc_simple_void_NN(multicall_cv);
 #  endif
                 POP_MULTICALL;
-                ST(0) = ST(index);
+                ST(0) = sv_mortalcopy(ST(index));
                 XSRETURN(1);
             }
         }
@@ -686,7 +686,7 @@ CODE:
             PUSHMARK(SP);
             call_sv((SV*)cv, G_SCALAR);
             if(SvTRUEx(*PL_stack_sp)) {
-                ST(0) = ST(index);
+                ST(0) = sv_mortalcopy(ST(index));
                 XSRETURN(1);
             }
         }
@@ -1265,8 +1265,13 @@ CODE:
         );
         SV *tmp = ST(swap);
         ST(swap) = ST(index);
-        ST(index) = tmp;
+
+        /* This is the last time we will write into ST(index) so we can copy it now */
+        ST(index) = sv_mortalcopy(tmp);
     }
+
+    /* The above loop didn't copy ST(0) */
+    ST(0) = sv_mortalcopy(ST(0));
 
     XSRETURN(items);
 }
@@ -1310,7 +1315,7 @@ CODE:
          * the pending partition */
         ST(reti + index) = ST(reti);
 
-        ST(reti) = selected;
+        ST(reti) = sv_mortalcopy(selected);
         reti++;
     }
 
@@ -1337,6 +1342,8 @@ CODE:
         /* Optimise for the case of the empty list or a defined nonmagic
          * singleton. Leave a singleton magical||undef for the regular case */
         retcount = items;
+        if(items > 0)
+            ST(0) = sv_mortalcopy(ST(0));
         goto finish;
     }
 
@@ -1344,13 +1351,14 @@ CODE:
 
     for(index = 0 ; index < items ; index++) {
         SV *arg = args[index];
+        bool did_mortalcopy = FALSE;
 #ifdef HV_FETCH_EMPTY_HE
         HE *he;
 #endif
 
         if(SvGAMAGIC(arg))
             /* clone the value so we don't invoke magic again */
-            arg = sv_mortalcopy(arg);
+            arg = sv_mortalcopy(arg), did_mortalcopy = TRUE;
 
         if(ix == 2 && !SvOK(arg)) {
             /* special handling of undef for uniq() */
@@ -1392,6 +1400,7 @@ CODE:
                     arg = newSViv(nv);
 
                 sv_2mortal(arg);
+                did_mortalcopy = TRUE;
             }
         }
 #ifdef HV_FETCH_EMPTY_HE
@@ -1407,8 +1416,11 @@ CODE:
         hv_store_ent(seen, arg, &PL_sv_yes, 0);
 #endif
 
-        if(GIMME_V == G_LIST)
+        if(GIMME_V == G_LIST) {
+            if(!did_mortalcopy)
+                arg = sv_mortalcopy(arg);
             ST(retcount) = SvOK(arg) ? arg : sv_2mortal(newSVpvn("", 0));
+        }
         retcount++;
     }
 
@@ -1435,6 +1447,8 @@ CODE:
         /* Optimise for the case of the empty list or a defined nonmagic
          * singleton. Leave a singleton magical||undef for the regular case */
         retcount = items;
+        if(items > 0)
+            ST(0) = sv_mortalcopy(ST(0));
         goto finish;
     }
 
@@ -1443,13 +1457,14 @@ CODE:
     for(index = 0 ; index < items ; index++) {
         SV *arg = args[index];
         NV nv_arg;
+        bool did_mortalcopy = FALSE;
 #ifdef HV_FETCH_EMPTY_HE
         HE* he;
 #endif
 
         if(SvGAMAGIC(arg))
             /* clone the value so we don't invoke magic again */
-            arg = sv_mortalcopy(arg);
+            arg = sv_mortalcopy(arg), did_mortalcopy = TRUE;
 
         if(SvOK(arg) && !(SvUOK(arg) || SvIOK(arg) || SvNOK(arg))) {
 #if PERL_VERSION >= 8
@@ -1563,8 +1578,11 @@ CODE:
         hv_store(seen, SvPVX(keysv), SvCUR(keysv), &PL_sv_yes, 0);
 #endif
 
-        if(GIMME_V == G_LIST)
+        if(GIMME_V == G_LIST) {
+            if(!did_mortalcopy)
+                arg = sv_mortalcopy(arg);
             ST(retcount) = SvOK(arg) ? arg : sv_2mortal(newSViv(0));
+        }
         retcount++;
     }
 

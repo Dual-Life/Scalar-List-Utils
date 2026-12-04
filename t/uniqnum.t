@@ -3,7 +3,7 @@
 use strict;
 use warnings;
 use Config; # to determine nvsize
-use Test::More tests => 23;
+use Test::More tests => 25;
 use List::Util qw( uniqnum );
 
 is_deeply( [ uniqnum qw( 1 1.0 1E0 2 3 ) ],
@@ -329,4 +329,19 @@ SKIP: {
     is_deeply( [ uniqnum $1, $2, $3 ],
                [ 1, 2 ],
                'uniqnum handles magic' );
+}
+
+# Assert that uniqnum() returns copies, not aliases
+{
+  my @n;
+
+  @n = (1, 2, 3);
+  $_++ for uniqnum(@n);
+
+  is_deeply(\@n, [1, 2, 3], 'uniqnum does not alias input values');
+
+  @n = (1);
+  $_++ for uniqnum(@n);
+
+  is($n[0], 1, 'uniqnum on singleton list does not alias input values');
 }

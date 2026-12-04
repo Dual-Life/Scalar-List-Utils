@@ -26,8 +26,6 @@ is($v, $b[-1], 'random ordered');
 
 # Assert that maxstr() returns copies, not aliases
 {
-  our $TODO = "maxstr returns aliases";
-
   my @n;
 
   @n = ("AAA");
