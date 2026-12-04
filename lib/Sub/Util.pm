@@ -49,7 +49,7 @@ that its popularity warrants inclusion in a core module, which this is.
 
 =head2 prototype
 
-    my $proto = prototype( $code )
+    my $proto = prototype( $code );
 
 I<Since version 1.40.>
 
@@ -90,7 +90,7 @@ C<Sub::Util::set_*> functions as might become available, such as:
 
 =head2 subname
 
-    my $name = subname( $code )
+    my $name = subname( $code );
 
 I<Since version 1.40.>
 
