@@ -2,8 +2,7 @@
 
 use strict;
 use warnings;
-
-use Test::More tests => 32;
+use Test::More 0.88;
 
 use Scalar::Util qw(refaddr);
 use vars qw(*F);
@@ -61,6 +60,8 @@ foreach my $r ({}, \$t, [], \*F, sub {}) {
   ok(refaddr($z) > 10);
   is(refaddr($z),$r,"foo");
 }
+
+done_testing;
 
 package FooBar;
 

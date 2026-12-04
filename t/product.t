@@ -2,8 +2,7 @@
 
 use strict;
 use warnings;
-
-use Test::More tests => 27;
+use Test::More 0.88;
 
 use Config;
 use List::Util qw(product);
@@ -133,3 +132,5 @@ SKIP: {
   cmp_ok($t, '>',  (1<<61), 'max*max*8'); # may be an NV
 
 }
+
+done_testing;

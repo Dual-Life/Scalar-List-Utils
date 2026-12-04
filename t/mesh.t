@@ -2,8 +2,8 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
-use Test::More tests => 8;
 use List::Util qw(mesh mesh_longest mesh_shortest);
 
 is_deeply( [mesh ()], [],
@@ -39,3 +39,5 @@ ok( !defined eval { mesh +{ one => 1 } },
   is_deeply( \@inp, [ [1,2,3], [4,5,6] ],
     'original values unchanged by modification of mesh() output' );
 }
+
+done_testing;

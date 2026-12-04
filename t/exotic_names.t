@@ -1,7 +1,7 @@
 use strict;
 use warnings;
+use Test::More 0.88;
 
-use Test::More;
 use B 'svref_2object';
 BEGIN { $^P |= 0x210 }
 
@@ -91,8 +91,6 @@ my $legal_ident_char = join('',
     ) : ()),
 );
 
-plan tests => @ordinal * 2 * 3;
-
 my $uniq = 'A000';
 for my $ord (@ordinal) {
     my $sub;
@@ -126,3 +124,5 @@ for my $ord (@ordinal) {
     }
     caller3_ok $sub, $expected, 'natively compiled sub', $ord;
 }
+
+done_testing;

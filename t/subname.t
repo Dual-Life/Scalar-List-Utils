@@ -1,9 +1,8 @@
 use strict;
 use warnings;
+use Test::More 0.88;
 
 BEGIN { $^P |= 0x210 }
-
-use Test::More tests => 21;
 
 use B::Deparse;
 use Sub::Util qw( subname set_subname );
@@ -93,4 +92,5 @@ is($x->(), "main::foo");
     is( subname($foo), 'NewPackage::foo', 'subname after rename' );
 }
 
+done_testing;
 # vim: ft=perl

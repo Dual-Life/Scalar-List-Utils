@@ -2,9 +2,9 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
 use Sub::Util qw( prototype set_prototype );
-use Test::More tests => 13;
 
 sub f { }
 is( prototype('f'), undef, 'no prototype');
@@ -38,3 +38,5 @@ is( prototype('f_decl'), '$$$$', 'forward declaration');
 
 set_prototype('\%', \&f_decl);
 is( prototype('f_decl'), '\%', 'change forward declaration');
+
+done_testing;
