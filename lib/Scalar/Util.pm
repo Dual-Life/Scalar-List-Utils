@@ -84,6 +84,13 @@ are available in the C<builtin::> package.
 
 For more information, see the documentation on L<builtin>.
 
+On Perl version 5.40 and onwards, this module in fact supplies aliases of the
+following C<builtin> functions, rather than creating separate implementations
+of them
+
+  blessed refaddr reftype weaken unweaken
+  isweak  # renamed from builtin::is_weak
+
 =cut
 
 =head1 FUNCTIONS FOR REFERENCES
