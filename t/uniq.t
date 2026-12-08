@@ -220,7 +220,7 @@ SKIP: {
 
 # Assert that uniq() returns copies, not aliases
 {
-  our $TODO = "uniq returns aliases";
+  local our $TODO = "uniq returns aliases";
 
   my @n;
 

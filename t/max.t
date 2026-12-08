@@ -65,7 +65,7 @@ is($v, $v1, 'bigint and normal int');
 
 # Assert that max() returns copies, not aliases
 {
-  our $TODO = "max returns aliases";
+  local our $TODO = "max returns aliases";
 
   my @n;
 

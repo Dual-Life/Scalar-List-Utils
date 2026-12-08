@@ -83,7 +83,7 @@ is($v, 1, 'bigint and normal int');
 
 # Assert that min() returns copies, not aliases
 {
-  our $TODO = "min returns aliases";
+  local our $TODO = "min returns aliases";
 
   my @n;
 

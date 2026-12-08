@@ -37,7 +37,7 @@ is( "@in", "@s", 'values');
 }
 # Assert that shuffle() returns copies, not aliases
 {
-  our $TODO = "shuffle returns aliases";
+  local our $TODO = "shuffle returns aliases";
 
   my @n;
 
