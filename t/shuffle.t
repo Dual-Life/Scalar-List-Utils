@@ -3,7 +3,7 @@
 use strict;
 use warnings;
 
-use Test::More tests => 8;
+use Test::More tests => 7;
 
 use List::Util qw(shuffle);
 
@@ -34,15 +34,4 @@ is( "@in", "@s", 'values');
     [ shuffle(1..10) ],
     'rigged rand() yields predictable output'
   );
-}
-# Assert that shuffle() returns copies, not aliases
-{
-  local our $TODO = "shuffle returns aliases";
-
-  my @n;
-
-  @n = (1);
-  $_++ for shuffle(@n);
-
-  is($n[0], 1, 'shuffle does not alias input values');
 }

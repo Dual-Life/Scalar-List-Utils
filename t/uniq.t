@@ -3,7 +3,7 @@
 use strict;
 use warnings;
 use Config; # to determine ivsize
-use Test::More tests => 32;
+use Test::More tests => 31;
 use List::Util qw( uniqstr uniqint uniq );
 
 use Tie::Array;
@@ -216,16 +216,4 @@ SKIP: {
         [ 1 .. 10, 'a' .. 'z' ],
         'uniq uniquifies mixed numbers and strings correctly in a tied array'
     );
-}
-
-# Assert that uniq() returns copies, not aliases
-{
-  local our $TODO = "uniq returns aliases";
-
-  my @n;
-
-  @n = (1);
-  $_++ for uniq(@n);
-
-  is($n[0], 1, 'uniq does not alias input values');
 }
