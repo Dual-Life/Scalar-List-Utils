@@ -46,9 +46,7 @@
         (PERL_DECIMAL_VERSION <= PERL_VERSION_DECIMAL(r,v,s))
 #endif
 
-#if PERL_VERSION_GE(5,6,0)
-#  include "multicall.h"
-#endif
+#include "multicall.h"
 
 #if !PERL_VERSION_GE(5,23,8)
 #  define UNUSED_VAR_newsp PERL_UNUSED_VAR(newsp)
@@ -577,7 +575,6 @@ CODE:
 
         av_push(retvals, newSVsv(ret));
     }
-#ifdef dMULTICALL
     assert(cv);
     if(!CvISXSUB(cv)) {
         dMULTICALL;
@@ -592,15 +589,13 @@ CODE:
             if(ix)
                 av_push(retvals, newSVsv(ret));
         }
-#  ifdef PERL_HAS_BAD_MULTICALL_REFCOUNT
+#ifdef PERL_HAS_BAD_MULTICALL_REFCOUNT
         if(CvDEPTH(multicall_cv) > 1)
             SvREFCNT_inc_simple_void_NN(multicall_cv);
-#  endif
+#endif
         POP_MULTICALL;
     }
-    else
-#endif
-    {
+    else {
         for(index = 2 ; index < items ; index++) {
             dSP;
             GvSV(bgv) = args[index];
@@ -645,7 +640,6 @@ CODE:
         XSRETURN_UNDEF;
 
     SAVESPTR(GvSV(PL_defgv));
-#ifdef dMULTICALL
     assert(cv);
     if(!CvISXSUB(cv)) {
         dMULTICALL;
@@ -656,29 +650,27 @@ CODE:
 
         for(index = 1 ; index < items ; index++) {
             SV *def_sv = GvSV(PL_defgv) = args[index];
-#  ifdef SvTEMP_off
+#ifdef SvTEMP_off
             SvTEMP_off(def_sv);
-#  endif
+#endif
             MULTICALL;
             if(SvTRUEx(*PL_stack_sp)) {
-#  ifdef PERL_HAS_BAD_MULTICALL_REFCOUNT
+#ifdef PERL_HAS_BAD_MULTICALL_REFCOUNT
                 if(CvDEPTH(multicall_cv) > 1)
                     SvREFCNT_inc_simple_void_NN(multicall_cv);
-#  endif
+#endif
                 POP_MULTICALL;
                 ST(0) = ST(index);
                 XSRETURN(1);
             }
         }
-#  ifdef PERL_HAS_BAD_MULTICALL_REFCOUNT
+#ifdef PERL_HAS_BAD_MULTICALL_REFCOUNT
         if(CvDEPTH(multicall_cv) > 1)
             SvREFCNT_inc_simple_void_NN(multicall_cv);
-#  endif
+#endif
         POP_MULTICALL;
     }
-    else
-#endif
-    {
+    else {
         for(index = 1 ; index < items ; index++) {
             dSP;
             GvSV(PL_defgv) = args[index];
@@ -717,7 +709,6 @@ PPCODE:
                          "unknown 'any' alias");
 
     SAVESPTR(GvSV(PL_defgv));
-#ifdef dMULTICALL
     assert(cv);
     if(!CvISXSUB(cv)) {
         dMULTICALL;
@@ -728,9 +719,9 @@ PPCODE:
         PUSH_MULTICALL(cv);
         for(index = 1; index < items; index++) {
             SV *def_sv = GvSV(PL_defgv) = args[index];
-#  ifdef SvTEMP_off
+#ifdef SvTEMP_off
             SvTEMP_off(def_sv);
-#  endif
+#endif
 
             MULTICALL;
             if(SvTRUEx(*PL_stack_sp) ^ invert) {
@@ -741,9 +732,7 @@ PPCODE:
         }
         POP_MULTICALL;
     }
-    else
-#endif
-    {
+    else {
         int index;
         for(index = 1; index < items; index++) {
             dSP;
@@ -949,7 +938,6 @@ PPCODE:
     bgv = gv_fetchpv("b", GV_ADD, SVt_PV);
     SAVESPTR(GvSV(agv));
     SAVESPTR(GvSV(bgv));
-#ifdef dMULTICALL
     assert(cv);
     if(!CvISXSUB(cv)) {
         /* Since MULTICALL is about to move it */
@@ -981,9 +969,7 @@ PPCODE:
         POP_MULTICALL;
         XSRETURN(0);
     }
-    else
-#endif
-    {
+    else {
         for(; argi < items; argi += 2) {
             dSP;
             SV *a = GvSV(agv) = ST(argi);
@@ -1033,7 +1019,6 @@ PPCODE:
     bgv = gv_fetchpv("b", GV_ADD, SVt_PV);
     SAVESPTR(GvSV(agv));
     SAVESPTR(GvSV(bgv));
-#ifdef dMULTICALL
     assert(cv);
     if(!CvISXSUB(cv)) {
         /* Since MULTICALL is about to move it */
@@ -1067,9 +1052,7 @@ PPCODE:
             for(i = 0; i < reti; i++)
                 sv_2mortal(stack[i]);
     }
-    else
-#endif
-    {
+    else {
         for(; argi < items; argi += 2) {
             dSP;
             SV *a = GvSV(agv) = ST(argi);
@@ -1123,7 +1106,7 @@ PPCODE:
 /* This MULTICALL-based code appears to fail on perl 5.10.0 and 5.8.9
  * Skip it on those versions (RT#87857)
  */
-#if defined(dMULTICALL) && (PERL_VERSION_GE(5,10,1) || PERL_VERSION_LE(5,8,8))
+#if (PERL_VERSION_GE(5,10,1) || PERL_VERSION_LE(5,8,8))
     assert(cv);
     if(!CvISXSUB(cv)) {
         /* Since MULTICALL is about to move it */
