@@ -3,7 +3,7 @@
 use strict;
 use warnings;
 
-use Test::More tests => 10;
+use Test::More tests => 9;
 
 use List::Util qw(sample);
 
@@ -70,16 +70,4 @@ use List::Util qw(sample);
     join( "", sample 5, 'A'..'Z' ),
     'rigged rand() yields predictable output'
   );
-}
-
-# Assert that sample() returns copies, not aliases
-{
-  local our $TODO = "sample returns aliases";
-
-  my @n;
-
-  @n = (1);
-  $_++ for sample(1, @n);
-
-  is($n[0], 1, 'sample does not alias input values');
 }

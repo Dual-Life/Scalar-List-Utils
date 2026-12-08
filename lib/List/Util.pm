@@ -78,6 +78,30 @@ By default C<List::Util> does not export any subroutines.
 The following set of functions all apply a given block of code to a list of
 values.
 
+Many of these functions will return one (or more) values from their input
+list. Whereas most regular functions return a copy of a value, these functions
+in fact return I<aliases> to the values in the input list. This may be of
+relevance if the functions are used directly as arguments into another
+function call, or as the input list for a C<foreach> or similar iteration,
+where the aliasing behaviour becomes visible.
+
+For example, in the following code, an element of the C<@values> array will
+be modified:
+
+    foreach my $x ( first { WANTED } @values ) {
+        $x = "new thing";
+    }
+
+If you are intentionally making use of this aliasing behaviour in order to
+modify values in the input list, take care to note that many functions will
+return an (immutable) C<undef> in some situations. Attempting to modify this
+will result in an error:
+
+    my @numbers = (1, 3, 5);
+    $_++ for first { $_ < 0 } @numbers;
+
+    ## Modification of a read-only value attempted at ...
+
 =cut
 
 =head2 reduce
@@ -224,9 +248,7 @@ then C<undef> is returned.
     $foo = first { $_ > $value } @list;    # first value in @list which
                                            # is greater than $value
 
-B<Note>: due to an implementation quirk, the value that is returned is in fact
-an alias of one of the input values, not a copy. See the L</KNOWN BUGS> section
-below.
+B<Note>: this function returns an alias of a value from the input list.
 
 =head2 max
 
@@ -239,9 +261,7 @@ empty then C<undef> is returned.
     $foo = max 3,9,12;               # 12
     $foo = max @bar, @baz;           # whatever
 
-B<Note>: due to an implementation quirk, the value that is returned is in fact
-an alias of one of the input values, not a copy. See the L</KNOWN BUGS> section
-below.
+B<Note>: this function returns an alias of a value from the input list.
 
 =head2 maxstr
 
@@ -255,9 +275,7 @@ empty then C<undef> is returned.
     $foo = maxstr "hello","world";   # "world"
     $foo = maxstr @bar, @baz;        # whatever
 
-B<Note>: due to an implementation quirk, the value that is returned is in fact
-an alias of one of the input values, not a copy. See the L</KNOWN BUGS> section
-below.
+B<Note>: this function returns an alias of a value from the input list.
 
 =head2 min
 
@@ -270,9 +288,7 @@ value. If the list is empty then C<undef> is returned.
     $foo = min 3,9,12;               # 3
     $foo = min @bar, @baz;           # whatever
 
-B<Note>: due to an implementation quirk, the value that is returned is in fact
-an alias of one of the input values, not a copy. See the L</KNOWN BUGS> section
-below.
+B<Note>: this function returns an alias of a value from the input list.
 
 =head2 minstr
 
@@ -286,9 +302,7 @@ empty then C<undef> is returned.
     $foo = minstr "hello","world";   # "hello"
     $foo = minstr @bar, @baz;        # whatever
 
-B<Note>: due to an implementation quirk, the value that is returned is in fact
-an alias of one of the input values, not a copy. See the L</KNOWN BUGS> section
-below.
+B<Note>: this function returns an alias of a value from the input list.
 
 =head2 product
 
@@ -547,9 +561,7 @@ Returns the values of the input in a random order
 
 This function is affected by the C<$RAND> variable.
 
-B<Note>: due to an implementation quirk, the value that is returned is in fact
-an alias of one of the input values, not a copy. See the L</KNOWN BUGS> section
-below.
+B<Note>: this function returns aliases of values from the input list.
 
 =cut
 
@@ -568,9 +580,7 @@ behaves similarly to L</shuffle>.
 
 This function is affected by the C<$RAND> variable.
 
-B<Note>: due to an implementation quirk, the value that is returned is in fact
-an alias of one of the input values, not a copy. See the L</KNOWN BUGS> section
-below.
+B<Note>: this function returns aliases of values from the input list.
 
 =head2 uniq
 
@@ -592,9 +602,7 @@ string, and no warning will be produced. It is left as-is in the returned
 list. Subsequent C<undef> values are still considered identical to the first,
 and will be removed.
 
-B<Note>: due to an implementation quirk, the value that is returned is in fact
-an alias of one of the input values, not a copy. See the L</KNOWN BUGS> section
-below.
+B<Note>: this function returns aliases of values from the input list.
 
 =head2 uniqint
 
@@ -851,20 +859,6 @@ the native platform types. For example,
 Will print just the value of C<$x>, believing that C<$y> is a numerically-
 equivalent value. This bug does not affect C<uniqstr()>, which will correctly
 observe that the two values stringify to different strings.
-
-=head2 Functions return aliases, not copies
-
-Several of the functions in this module return one value from the given input
-list. Due to a quirk of their implementation, this is currently implemented as
-returning an B<alias to> one of the input values, rather than being a fresh
-copy. This can be seen in efforts to modify it:
-
-  my @n = (1, 2, 3);
-  $_++ for max(@n);
-  say "@n";    # prints 1 2 4
-
-This quirk should be regarded as a bug that may be fixed in a future version
-of this module. Do not rely on this behaviour.
 
 =head1 SUGGESTED ADDITIONS
 

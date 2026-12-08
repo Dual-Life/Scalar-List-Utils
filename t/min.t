@@ -3,7 +3,7 @@
 use strict;
 use warnings;
 
-use Test::More tests => 23;
+use Test::More tests => 22;
 use List::Util qw(min);
 
 my $v;
@@ -79,16 +79,4 @@ is($v, 1, 'bigint and normal int');
         my $max= List::Util::max( 0, $#list );
         ok( $max == $size-1, "max(\$#list, 0) == $size-1");
     }
-}
-
-# Assert that min() returns copies, not aliases
-{
-  local our $TODO = "min returns aliases";
-
-  my @n;
-
-  @n = (1);
-  $_++ for min(@n);
-
-  is($n[0], 1, 'min does not alias input values');
 }
