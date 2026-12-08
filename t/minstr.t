@@ -3,7 +3,7 @@
 use strict;
 use warnings;
 
-use Test::More tests => 6;
+use Test::More tests => 7;
 use List::Util qw(minstr);
 
 my $v;
@@ -34,4 +34,14 @@ is($v, $b[0], 'random ordered');
   $_++ for minstr(@n);
 
   is($n[0], "AAA", 'minstr does not alias input values');
+}
+
+# assert that minstr() agrees with gt and cmp sort order
+{
+  use utf8;
+  use locale;
+
+  my @vals = ('e', 'ĉ');
+  is(minstr(@vals), (sort @vals)[0],
+    'minstr agrees with topmost sort under `use locale`');
 }
