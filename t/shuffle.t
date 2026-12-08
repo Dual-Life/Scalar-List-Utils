@@ -2,8 +2,7 @@
 
 use strict;
 use warnings;
-
-use Test::More tests => 8;
+use Test::More 0.88;
 
 use List::Util qw(shuffle);
 
@@ -46,3 +45,5 @@ is( "@in", "@s", 'values');
 
   is($n[0], 1, 'shuffle does not alias input values');
 }
+
+done_testing;

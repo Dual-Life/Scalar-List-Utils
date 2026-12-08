@@ -2,8 +2,8 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
-use Test::More tests => 6;
 use List::Util qw(maxstr);
 
 my $v;
@@ -35,3 +35,5 @@ is($v, $b[-1], 'random ordered');
 
   is($n[0], "AAA", 'maxstr does not alias input values');
 }
+
+done_testing;
