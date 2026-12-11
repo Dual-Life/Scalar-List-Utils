@@ -86,6 +86,10 @@
 #define sv_catpvn_flags(b,n,l,f) sv_catpvn(b,n,l)
 #endif
 
+#if !PERL_VERSION_GE(5,8,0)
+#  define IN_LOCALE_RUNTIME (MAXARG & OPpLOCALE)
+#endif
+
 #if !PERL_VERSION_GE(5,8,3)
 static NV Perl_ceil(NV nv) {
     return -Perl_floor(-nv);
@@ -510,24 +514,23 @@ CODE:
         XSRETURN_UNDEF;
 
     left = ST(0);
-#ifdef OPpLOCALE
-    if(MAXARG & OPpLOCALE) {
+#ifdef IN_LOCALE_RUNTIME
+    if(IN_LOCALE_RUNTIME) {
         for(index = 1 ; index < items ; index++) {
             SV *right = ST(index);
             if(sv_cmp_locale(left, right) == ix)
                 left = right;
         }
     }
-    else {
+    else
 #endif
+    {
         for(index = 1 ; index < items ; index++) {
             SV *right = ST(index);
             if(sv_cmp(left, right) == ix)
                 left = right;
         }
-#ifdef OPpLOCALE
     }
-#endif
     ST(0) = left;
     XSRETURN(1);
 }
