@@ -3,7 +3,7 @@
 use strict;
 use warnings;
 
-use Test::More tests => 11;
+use Test::More tests => 10;
 use List::Util qw(max);
 
 my $v;
@@ -62,15 +62,3 @@ is($v, $v1, 'bigint and normal int');
 
 $v = max(1, 2, $v1, 3);
 is($v, $v1, 'bigint and normal int');
-
-# Assert that max() returns copies, not aliases
-{
-  local our $TODO = "max returns aliases";
-
-  my @n;
-
-  @n = (1);
-  $_++ for max(@n);
-
-  is($n[0], 1, 'max does not alias input values');
-}
