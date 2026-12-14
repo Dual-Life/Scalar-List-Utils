@@ -1,3 +1,8 @@
+1.72 -- 2026-12-11 -- TRIAL-1
+	[BUGFIXES]
+	 * Make `maxstr` and `minstr` detect if `use locale` is in effect
+	   (RT183914)
+
 1.71 -- 2026-12-04
 	[CHANGES]
 	 * Various small cosmetic modernisations and updates to documentation:

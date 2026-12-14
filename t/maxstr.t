@@ -3,7 +3,7 @@
 use strict;
 use warnings;
 
-use Test::More tests => 6;
+use Test::More tests => 7;
 use List::Util qw(maxstr);
 
 my $v;
@@ -34,4 +34,14 @@ is($v, $b[-1], 'random ordered');
   $_++ for maxstr(@n);
 
   is($n[0], "AAA", 'maxstr does not alias input values');
+}
+
+# assert that maxstr() agrees with gt and cmp sort order
+{
+  use utf8;
+  use locale;
+
+  my @vals = ('e', 'ĉ');
+  is(maxstr(@vals), (sort @vals)[-1],
+    'maxstr agrees with topmost sort under `use locale`');
 }
