@@ -2,6 +2,7 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
 use Config;
 use Test::More;
@@ -10,10 +11,6 @@ use Scalar::Util qw(tainted);
 if (exists($Config{taint_support}) && not $Config{taint_support}) {
     plan skip_all => "your perl was built without taint support";
 }
-else {
-    plan tests => 5;
-}
-
 
 ok( !tainted(1), 'constant number');
 
@@ -34,3 +31,5 @@ ok( tainted($var), 'copy of interpreter variable');
 
 tie my $tiedvar, 'Tainted';
 ok( tainted($tiedvar), 'for magic variables');
+
+done_testing;

@@ -2,8 +2,8 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
-use Test::More tests => 6;
 use List::Util qw(minstr);
 
 my $v;
@@ -35,3 +35,5 @@ is($v, $b[0], 'random ordered');
 
   is($n[0], "AAA", 'minstr does not alias input values');
 }
+
+done_testing;

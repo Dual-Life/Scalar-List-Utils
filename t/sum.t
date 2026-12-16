@@ -2,8 +2,7 @@
 
 use strict;
 use warnings;
-
-use Test::More tests => 18;
+use Test::More 0.88;
 
 use Config;
 use List::Util qw(sum);
@@ -111,3 +110,5 @@ SKIP: {
   $t = sum($max, $min);
   is($t, -1, 'max + min');
 }
+
+done_testing;

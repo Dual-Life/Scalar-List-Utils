@@ -2,8 +2,8 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
-use Test::More tests => 21;
 use Scalar::Util qw(openhandle);
 
 ok(defined &openhandle, 'defined');
@@ -85,5 +85,6 @@ ok !openhandle(undef),   "undef is not a filehandle";
 ok !openhandle("STDIN"), "strings are not filehandles";
 ok !openhandle(0),       "integers are not filehandles";
 
+done_testing;
 
 __DATA__

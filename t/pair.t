@@ -2,8 +2,8 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
-use Test::More tests => 29;
 use List::Util qw(pairgrep pairfirst pairmap pairs unpairs pairkeys pairvalues);
 
 no warnings 'misc'; # avoid "Odd number of elements" warnings most of the time
@@ -141,3 +141,5 @@ is_deeply( [ pairvalues one => 1, two => 2 ],
              [ 'A', 'B', 'C', 'D', ],
              'pairmap within pairmap' );
 }
+
+done_testing;

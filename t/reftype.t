@@ -2,8 +2,7 @@
 
 use strict;
 use warnings;
-
-use Test::More tests => 32;
+use Test::More 0.88;
 
 use Scalar::Util qw(reftype);
 use vars qw(*F);
@@ -44,6 +43,8 @@ foreach my $test (@test) {
   bless $what, "0";
   is( reftype($what), $type, $n);
 }
+
+done_testing;
 
 package MyTie;
 

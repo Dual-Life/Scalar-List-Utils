@@ -2,8 +2,9 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
+
 use Config; # to determine nvsize
-use Test::More tests => 23;
 use List::Util qw( uniqnum );
 
 is_deeply( [ uniqnum qw( 1 1.0 1E0 2 3 ) ],
@@ -330,3 +331,5 @@ SKIP: {
                [ 1, 2 ],
                'uniqnum handles magic' );
 }
+
+done_testing;

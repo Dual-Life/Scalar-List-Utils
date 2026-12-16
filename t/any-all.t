@@ -2,9 +2,9 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
 use List::Util qw(any all notall none);
-use Test::More tests => 12;
 
 ok(  (any { $_ == 1 } 1, 2, 3), 'any true' );
 ok( !(any { $_ == 1 } 2, 3, 4), 'any false' );
@@ -21,3 +21,5 @@ ok( !(notall { 1 }), 'notall empty list' );
 ok(  (none { $_ == 1 } 2, 3, 4), 'none true' );
 ok( !(none { $_ == 1 } 1, 2, 3), 'none false' );
 ok(  (none { 1 }), 'none empty list' );
+
+done_testing;

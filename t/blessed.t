@@ -2,8 +2,8 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
-use Test::More tests => 12;
 use Scalar::Util qw(blessed);
 
 my $t;
@@ -54,3 +54,5 @@ SKIP: {
   my $obj= bless {}, $utf8_pack;
   ::is( ::blessed($obj), $utf8_pack, "blessed preserves utf8ness for utf8 class names" );
 }
+
+done_testing;

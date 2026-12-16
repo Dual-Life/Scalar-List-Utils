@@ -2,11 +2,11 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
 use Config;
 
 use Scalar::Util qw(weaken unweaken isweak);
-use Test::More tests => 28;
 
 # two references, one is weakened, the other is then undef'ed.
 {
@@ -159,6 +159,8 @@ SKIP: {
   $a="";
   ok(not $b) or diag("b did not go away");
 }
+
+done_testing;
 
 package Dest;
 

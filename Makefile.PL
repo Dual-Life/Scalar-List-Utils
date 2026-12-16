@@ -31,7 +31,7 @@ my %params = (
     : (
       INSTALLDIRS      => ($] < 5.011 ? q[perl] : q[site]),
       TEST_REQUIRES => {
-        'Test::More' => 0,
+        'Test::More' => '0.88', # this is already core in Perl 5.10.1 onwards
       },
       (eval { ExtUtils::MakeMaker->VERSION(6.31) } ? (LICENSE => 'perl') : ()),
       (eval { ExtUtils::MakeMaker->VERSION(6.48) } ? (MIN_PERL_VERSION => '5.006') : ()),

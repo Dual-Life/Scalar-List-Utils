@@ -2,10 +2,9 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
 use List::Util qw(reduce min);
-use Test::More;
-plan tests => 33;
 
 my $v = reduce {};
 
@@ -165,3 +164,5 @@ ok($@ =~ /^Not a subroutine reference/, 'check for code reference');
 my @names = ("a\x{100}c", "d\x{101}efgh", 'ijk');
 my $longest = reduce { length($a) > length($b) ? $a : $b } @names;
 is( length($longest), 6, 'missing SMG rt#121992');
+
+done_testing;

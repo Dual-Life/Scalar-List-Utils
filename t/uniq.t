@@ -2,8 +2,9 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
+
 use Config; # to determine ivsize
-use Test::More tests => 32;
 use List::Util qw( uniqstr uniqint uniq );
 
 use Tie::Array;
@@ -229,3 +230,5 @@ SKIP: {
 
   is($n[0], 1, 'uniq does not alias input values');
 }
+
+done_testing;

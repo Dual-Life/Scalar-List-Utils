@@ -2,8 +2,7 @@
 
 use strict;
 use warnings;
-
-use Test::More tests => 7;
+use Test::More 0.88;
 
 use List::Util qw( reductions );
 
@@ -49,3 +48,5 @@ sub Guardian::DESTROY { $destroyed_count++ }
 
   is( $destroyed_count, 2, 'intermediate temporaries are destroyed after exception' );
 }
+
+done_testing;

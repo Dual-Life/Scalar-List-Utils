@@ -2,8 +2,7 @@
 
 use strict;
 use warnings;
-
-use Test::More tests => 10;
+use Test::More 0.88;
 
 use List::Util qw(sample);
 
@@ -83,3 +82,5 @@ use List::Util qw(sample);
 
   is($n[0], 1, 'sample does not alias input values');
 }
+
+done_testing;

@@ -2,10 +2,9 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
 use List::Util qw(head tail);
-use Test::More;
-plan tests => 44;
 
 my @ary;
 
@@ -110,3 +109,5 @@ like( $@, qr{^Not enough arguments for List::Util::tail} );
 
   is($n[0], 1, 'tail does not alias input values');
 }
+
+done_testing;

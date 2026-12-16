@@ -2,11 +2,13 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
 use Scalar::Util ();
-use Test::More  (grep { /set_prototype/ } @Scalar::Util::EXPORT_FAIL)
-    ? (skip_all => 'set_prototype requires XS version')
-    : (tests => 14);
+
+if(grep { /set_prototype/ } @Scalar::Util::EXPORT_FAIL) {
+    plan skip_all => 'set_prototype requires XS version';
+}
 
 Scalar::Util->import('set_prototype');
 
@@ -68,3 +70,5 @@ tie $cv, 'TiedCV';
 
 &Scalar::Util::set_prototype($cv, '$$');
 is( prototype($cv), '$$', 'set_prototype() on tied CV ref' );
+
+done_testing;

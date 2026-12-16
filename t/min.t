@@ -2,8 +2,8 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
-use Test::More tests => 23;
 use List::Util qw(min);
 
 my $v;
@@ -92,3 +92,5 @@ is($v, 1, 'bigint and normal int');
 
   is($n[0], 1, 'min does not alias input values');
 }
+
+done_testing;

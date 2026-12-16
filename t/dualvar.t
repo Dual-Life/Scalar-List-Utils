@@ -2,9 +2,9 @@
 
 use strict;
 use warnings;
+use Test::More;
 
 use Scalar::Util qw(dualvar isdual);
-use Test::More tests => 41;
 use Config;
 
 my $var;
@@ -126,3 +126,4 @@ SKIP: {
   ok(isdual($ary[2]), 'Is a dualvar');
 }
 
+done_testing;

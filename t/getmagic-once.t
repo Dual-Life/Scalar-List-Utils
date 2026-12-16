@@ -2,9 +2,9 @@
 
 use strict;
 use warnings;
+use Test::More 0.88;
 
 use Scalar::Util qw(blessed reftype refaddr);
-use Test::More tests => 6;
 
 my $getmagic_count;
 
@@ -35,3 +35,5 @@ is $getmagic_count, 1, 'reftype';
 $getmagic_count = 0;
 ok refaddr($var);
 is $getmagic_count, 1, 'refaddr';
+
+done_testing;
